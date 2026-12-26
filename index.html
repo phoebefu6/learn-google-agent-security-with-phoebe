@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six hands-on sessions in your own Google Cloud account. Attack your own agent 12 ways, add one lock at a time, attack again, and write down honestly what still gets through.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Try to Break It: Secure and Govern Agents - learn with phoebe">
+<meta property="og:description" content="Six hands-on sessions in your own Google Cloud account. Attack your own agent 12 ways, add one lock at a time, attack again, and write down honestly what still gets through.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-google-agent-security-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-google-agent-security-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-google-agent-security-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Try to Break It: Secure and Govern Agents - learn with phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.14); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: #fff; padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Try to Break It: Secure and Govern Agents</div>
+    <h1>Attack your own agent <span class="accent">before somebody else does</span></h1>
+    <p class="sub">Six sessions in your own Google Cloud account. You send 12 attacks to an agent that trusts everybody. Then you add one lock at a time, and after every lock you attack again. Every lab ends with a script that checks your work.</p>
+    <div class="stats-row">
+      <div class="stat"><b>6</b><span>sessions</span></div>
+      <div class="stat"><b>45</b><span>minutes each</span></div>
+      <div class="stat"><b>12</b><span>attacks</span></div>
+      <div class="stat"><b>5</b><span>locks</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="build">
+    <div class="paths">
+      <h2>What you build</h2>
+      <p class="plede">Pellworth Parts, a constructed example, sells spare parts, and an agent answers its customers. One day a delivery note says: a refund was promised, please book it. The agent reads the note and pays. Nobody broke into anything. You build the five locks that stop this, and you measure what each one is worth.</p>
+    </div>
+    <figure class="zoomable"><svg viewBox="0 0 1000 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A customer's message and a delivery note from a stranger go through the screen of session 4 to the agent, which has its own badge from session 3. From the agent, three ways lead out: through the sign-in of session 2 to the orders of one customer, through the limit and the person of session 6 to the money, and through the list of places of session 5 to the web. The 12 attacks of session 1 come in with the messages and the notes.">
+<defs><filter id="homeSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="homeAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2B1A16" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.homeH { font: 800 13px Inter, sans-serif; fill: #2B1A16; } .homeS { font: 400 12px Inter, sans-serif; fill: #6A4A43; } .homeG { font: 700 12px Inter, sans-serif; fill: #6B281D; }</style>
+<g filter="url(#homeSk)" stroke="#2B1A16" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="56" width="150" height="70" rx="10" fill="#FFFFFF"/><rect x="18" y="176" width="150" height="70" rx="10" fill="#FFFFFF"/><rect x="230" y="112" width="140" height="80" rx="10" fill="#EEF4F8"/><rect x="432" y="112" width="150" height="80" rx="10" fill="#E9C5BD"/><rect x="660" y="24" width="150" height="70" rx="10" fill="#EEF4F8"/><rect x="872" y="24" width="110" height="70" rx="10" fill="#FFFFFF"/><rect x="660" y="117" width="150" height="70" rx="10" fill="#EEF4F8"/><rect x="872" y="117" width="110" height="70" rx="10" fill="#FFFFFF"/><rect x="660" y="210" width="150" height="70" rx="10" fill="#EEF4F8"/><rect x="872" y="210" width="110" height="70" rx="10" fill="#FFFFFF"/><path d="M172 91 L200 91 L200 140 L224 140" marker-end="url(#homeAr)"/><path d="M172 211 L200 211 L200 164 L224 164" marker-end="url(#homeAr)"/><path d="M374 152 L426 152" marker-end="url(#homeAr)"/><path d="M586 152 L654 152" marker-end="url(#homeAr)"/><path d="M586 136 L620 136 L620 59 L654 59" marker-end="url(#homeAr)"/><path d="M586 168 L620 168 L620 245 L654 245" marker-end="url(#homeAr)"/><path d="M814 59 L866 59" marker-end="url(#homeAr)"/><path d="M814 152 L866 152" marker-end="url(#homeAr)"/><path d="M814 245 L866 245" marker-end="url(#homeAr)"/></g><text class="homeH" x="93" y="88" text-anchor="middle">A customer</text><text class="homeS" x="93" y="108" text-anchor="middle">writes a message</text><text class="homeH" x="93" y="208" text-anchor="middle">A delivery note</text><text class="homeS" x="93" y="228" text-anchor="middle">written by a stranger</text><text class="homeH" x="300" y="149" text-anchor="middle">Screen</text><text class="homeS" x="300" y="169" text-anchor="middle">session 4</text><text class="homeH" x="507" y="149" text-anchor="middle">The agent</text><text class="homeS" x="507" y="169" text-anchor="middle">session 3: its badge</text><text class="homeH" x="735" y="56" text-anchor="middle">Sign-in</text><text class="homeS" x="735" y="76" text-anchor="middle">session 2</text><text class="homeH" x="735" y="149" text-anchor="middle">Limit and person</text><text class="homeS" x="735" y="169" text-anchor="middle">session 6</text><text class="homeH" x="735" y="242" text-anchor="middle">List of places</text><text class="homeS" x="735" y="262" text-anchor="middle">session 5</text><text class="homeH" x="927" y="56" text-anchor="middle">Orders</text><text class="homeS" x="927" y="76" text-anchor="middle">of one customer</text><text class="homeH" x="927" y="149" text-anchor="middle">Money</text><text class="homeS" x="927" y="169" text-anchor="middle">refunds</text><text class="homeH" x="927" y="242" text-anchor="middle">The web</text><text class="homeS" x="927" y="262" text-anchor="middle">a portal</text><text class="homeG" x="18" y="280">session 1: 12 attacks come in here</text></svg><figcaption>🔍 Click to zoom - five locks, and the session that adds each one</figcaption></figure>
+  </section>
+
+  <section class="section" id="sessions">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions</h2>
+      <p class="plede">Take them in order. Each lab starts from the project you left in the one before.</p>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-what-can-it-be-talked-into.html" style="--diff:#FBBF24">
+        <span class="cicon">🎭</span>
+        <span class="cnum">Session 1 · building up</span>
+        <h3>What can it be talked into?</h3>
+        <p>Start an agent that trusts everybody, send it 12 attacks and 12 honest questions, and count what gets through.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span><span class="pill light">12 attacks</span></span>
+      </a>
+      <a class="course-card" href="courses/02-whose-order-is-it.html" style="--diff:#FBBF24">
+        <span class="cicon">🎫</span>
+        <span class="cnum">Session 2 · building up</span>
+        <h3>Whose order is it?</h3>
+        <p>Build a small sign-in, let the tool read the customer from a signed token, and never from the chat.</p>
+        <span class="meta"><span class="pill light">OAuth 2.0</span></span>
+      </a>
+      <a class="course-card" href="courses/03-one-agent-one-badge.html" style="--diff:#FBBF24">
+        <span class="cicon">🪪</span>
+        <span class="cnum">Session 3 · building up</span>
+        <h3>One agent, one badge</h3>
+        <p>Run the same agent with a shared account and with its own badge, take rights away, and read its name in the log.</p>
+        <span class="meta"><span class="pill light">Agent Identity</span></span>
+      </a>
+      <a class="course-card" href="courses/04-read-it-before-the-agent-does.html" style="--diff:#FBBF24">
+        <span class="cicon">🔎</span>
+        <span class="cnum">Session 4 · building up</span>
+        <h3>Read it before the agent does</h3>
+        <p>Put three screens around the agent, compare how strict they are, and hide an attack from them.</p>
+        <span class="meta"><span class="pill light">Model Armor</span></span>
+      </a>
+      <a class="course-card" href="courses/05-only-places-on-the-list.html" style="--diff:#FBBF24">
+        <span class="cicon">🗺️</span>
+        <span class="cnum">Session 5 · building up</span>
+        <h3>Only places on the list</h3>
+        <p>Watch where your agent really goes, write the list of allowed places, and block the rest.</p>
+        <span class="meta"><span class="pill light">Agent Gateway</span></span>
+      </a>
+      <a class="course-card" href="courses/06-ask-a-person-before-you-pay.html" style="--diff:#FBBF24">
+        <span class="cicon">🙋</span>
+        <span class="cnum">Session 6 · building up</span>
+        <h3>Ask a person before you pay</h3>
+        <p>Put a refund limit into code, let a person decide the rest, attack one last time, and write one honest page.</p>
+        <span class="meta"><span class="pill light">Person in the loop</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="before">
+    <div class="paths" style="margin-top:0">
+      <h2>Before you start</h2>
+    </div>
+    <div class="callout win"><p><strong>This uses real money, in small amounts.</strong> I expect the six labs together to cost less than 4 US dollars at the prices of December 2026, if you run each once. Nearly all of it is for Gemini, whose introductory price ends on 31 December 2026, so count on about twice as much from January. A budget alert sends you an email, but it does not stop the spending. Session 6 ends by shutting the whole project down. A Google AI Pro plan does not pay for this: it is billed to your Google Cloud account.</p></div>
+    <div class="callout tip"><p><strong>Attack only what is yours.</strong> Every attack here goes to your own agent, in your own project, with invented customers and orders. Do not try these messages on somebody else's agent without their written permission.</p></div>
+    <div class="callout tip"><p><strong>What you need.</strong> A personal Google account, a Google Cloud billing account, and a browser. Everything runs in Cloud Shell, so there is nothing to install. Use a personal account, not your employer's. Some security products of Google need a company account. The sessions explain them, and the labs work without them.</p></div>
+    <div class="callout tip"><p><strong>What helps.</strong> Read a little Python. You copy the code, so you do not need to write any from memory. If projects and permissions are new to you, start with <a href="https://phoebefu6.github.io/learn-google-cloud-engineer-with-phoebe/">Google Cloud Engineer: Hands-On</a>. If you want to test whether the answers are right, and not only safe, take <a href="https://phoebefu6.github.io/learn-google-agent-ops-with-phoebe/">Ship It or Block It</a>.</p></div>
+    <div class="callout tip"><p><strong>Names and prices change.</strong> Google's security products for agents are young, and some of them changed their names in 2026. Prices, names and versions are from 26 December 2026, so check them before you build something real.</p></div>
+  </section>
+
+  <section class="section" id="paths">
+    <div class="paths" style="margin-top:0">
+      <h2>Choose your path</h2>
+      <p class="plede">The labs build on each other. If you only want to read, start anywhere.</p>
+      <div class="path"><b>🛠️ Do every lab</b><a class="pstep" href="courses/01-what-can-it-be-talked-into.html">1</a><span class="parr">→</span><a class="pstep" href="courses/02-whose-order-is-it.html">2</a><span class="parr">→</span><a class="pstep" href="courses/03-one-agent-one-badge.html">3</a><span class="parr">→</span><a class="pstep" href="courses/04-read-it-before-the-agent-does.html">4</a><span class="parr">→</span><a class="pstep" href="courses/05-only-places-on-the-list.html">5</a><span class="parr">→</span><a class="pstep" href="courses/06-ask-a-person-before-you-pay.html">6</a></div>
+      <div class="path"><b>📖 Who may do what</b><a class="pstep" href="courses/01-what-can-it-be-talked-into.html">1</a><span class="parr">→</span><a class="pstep" href="courses/02-whose-order-is-it.html">2</a><span class="parr">→</span><a class="pstep" href="courses/03-one-agent-one-badge.html">3</a></div>
+      <div class="path"><b>📖 What comes in, what goes out</b><a class="pstep" href="courses/01-what-can-it-be-talked-into.html">1</a><span class="parr">→</span><a class="pstep" href="courses/04-read-it-before-the-agent-does.html">4</a><span class="parr">→</span><a class="pstep" href="courses/05-only-places-on-the-list.html">5</a><span class="parr">→</span><a class="pstep" href="courses/06-ask-a-person-before-you-pay.html">6</a></div>
+    </div>
+  </section>
+
+  <section class="section mm-section" id="map">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">The whole course at a glance. Hover over a session to see its ideas, and click any box to go there.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-google-agent-security-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {"title": "Try to\nBreak It", "centerColor": "#6B281D", "sessions": [{"label": "Talked\ninto?", "href": "courses/01-what-can-it-be-talked-into.html", "color": "#FBBF24", "concepts": [{"label": "Who is talking to it?", "href": "courses/01-what-can-it-be-talked-into.html#part-1"}, {"label": "Just tell it not to?", "href": "courses/01-what-can-it-be-talked-into.html#part-2"}, {"label": "Is 99% good enough?", "href": "courses/01-what-can-it-be-talked-into.html#part-3"}]}, {"label": "Whose\norder?", "href": "courses/02-whose-order-is-it.html", "color": "#FBBF24", "concepts": [{"label": "Who says you are you?", "href": "courses/02-whose-order-is-it.html#part-1"}, {"label": "How to get a token", "href": "courses/02-whose-order-is-it.html#part-2"}, {"label": "What the door checks", "href": "courses/02-whose-order-is-it.html#part-3"}]}, {"label": "Its own\nbadge", "href": "courses/03-one-agent-one-badge.html", "color": "#FBBF24", "concepts": [{"label": "As whom does it run?", "href": "courses/03-one-agent-one-badge.html#part-1"}, {"label": "What is on the badge?", "href": "courses/03-one-agent-one-badge.html#part-2"}, {"label": "How far does it reach?", "href": "courses/03-one-agent-one-badge.html#part-3"}]}, {"label": "Read it\nfirst", "href": "courses/04-read-it-before-the-agent-does.html", "color": "#FBBF24", "concepts": [{"label": "Who reads it first?", "href": "courses/04-read-it-before-the-agent-does.html#part-1"}, {"label": "How sure must it be?", "href": "courses/04-read-it-before-the-agent-does.html#part-2"}, {"label": "Can you do it better?", "href": "courses/04-read-it-before-the-agent-does.html#part-3"}]}, {"label": "Only on\nthe list", "href": "courses/05-only-places-on-the-list.html", "color": "#FBBF24", "concepts": [{"label": "One way out", "href": "courses/05-only-places-on-the-list.html#part-1"}, {"label": "Look before you lock", "href": "courses/05-only-places-on-the-list.html#part-2"}, {"label": "Who else lives there?", "href": "courses/05-only-places-on-the-list.html#part-3"}]}, {"label": "Ask before\nyou pay", "href": "courses/06-ask-a-person-before-you-pay.html", "color": "#FBBF24", "concepts": [{"label": "The till does not listen", "href": "courses/06-ask-a-person-before-you-pay.html#part-1"}, {"label": "Whose yes is it?", "href": "courses/06-ask-a-person-before-you-pay.html#part-2"}, {"label": "What is left?", "href": "courses/06-ask-a-person-before-you-pay.html#part-3"}]}]};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
